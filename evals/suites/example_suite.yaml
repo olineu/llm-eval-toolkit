@@ -1,0 +1,24 @@
+name: example_suite
+description: "Basic eval suite testing exact match, semantic similarity, and LLM-as-judge"
+
+metrics:
+  - name: exact_match
+    threshold: 1.0
+  - name: semantic_similarity
+    threshold: 0.80
+  - name: llm_as_judge
+    rubric: "Score 0-10: Is the response accurate and helpful?"
+    threshold: 0.7
+
+cases:
+  - id: case_001
+    input: "What is the capital of France?"
+    expected_output: "Paris"
+
+  - id: case_002
+    input: "What does RAG stand for?"
+    expected_output: "Retrieval-Augmented Generation"
+
+  - id: case_003
+    input: "What is BM25?"
+    expected_output: "BM25 is a keyword-based ranking algorithm used in sparse retrieval. It improves on TF-IDF by also penalising long documents."
